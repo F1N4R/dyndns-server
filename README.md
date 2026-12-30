@@ -67,10 +67,12 @@ Unter **Internet → Freigaben → DynDNS** den benutzerdefinierten Anbieter aus
 Beispiel für einen erreichbaren HTTPS-Proxy mit gültigem Zertifikat, der den Authorization-Header an den Dienst weiterleitet. Den Hostnamen ersetzen und die Platzhalter in spitzen Klammern stehen lassen.
 
 ```text
-https://update.example.org/update?ipv4=<ipaddr>&prefix=<ip6lanprefix>
+https://update.example.org/update?ipv4=<ipaddr>&prefix=<ip6lanprefix>&ipv6=<ip6addr>
 ```
 
-Den Zugriff auf die Box beschränken. Der Update-Endpunkt muss auch nach einem IP-Wechsel erreichbar sein. Bei direktem LAN-Zugriff spricht der Dienst HTTP. Dabei wird das Kennwort unverschlüsselt übertragen. Den Port nicht ins Internet freigeben. Für einen reinen IPv6-Anschluss nur `?prefix=<ip6lanprefix>` verwenden, für IPv4 nur `?ipv4=<ipaddr>`. Ohne beide Parameter greift der Altbetrieb auf ipify und die lokale IPv6-Auswahl zurück.
+**Dual-Stack und Statusanzeige.** Im Praxistest zeigte die FRITZ!Box nach Ergänzung von `&ipv6=<ip6addr>` und erneutem Speichern für IPv4 und IPv6 jeweils „angemeldet“ an. Zuvor stand der IPv6-Status trotz erfolgreicher AAAA-Aktualisierung auf „unbekannt“. Der Dienst ignoriert die mitgesendete Router-IPv6. Für den AAAA-Eintrag wählt er weiterhin die global routbare IPv6-Adresse des Zielservers im LAN-Präfix `<ip6lanprefix>` aus.
+
+Den Zugriff auf die Box beschränken. Der Update-Endpunkt muss auch nach einem IP-Wechsel erreichbar sein. Bei direktem LAN-Zugriff spricht der Dienst HTTP. Dabei wird das Kennwort unverschlüsselt übertragen. Den Port nicht ins Internet freigeben. Für einen reinen IPv6-Anschluss nur `?prefix=<ip6lanprefix>` verwenden, für IPv4 nur `?ipv4=<ipaddr>`. Ohne `ipv4` und `prefix` greift der Altbetrieb auf ipify und die lokale IPv6-Auswahl zurück.
 
 ## 5. Update prüfen
 
